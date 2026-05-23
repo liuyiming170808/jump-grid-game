@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星阶跃迁</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section id="homeView" class="view view-home">
+        <div class="cover-art" aria-label="星阶跃迁封面">
+          <div class="moon"></div>
+          <div class="cover-platform p1"></div>
+          <div class="cover-platform p2"></div>
+          <div class="cover-platform p3"></div>
+          <div class="cover-hero"></div>
+          <div class="cover-flag"></div>
+        </div>
+        <div class="home-copy">
+          <p class="eyebrow">2D 格子跳跃闯关</p>
+          <h1>星阶跃迁</h1>
+          <p>选择一名冒险者，穿过会闪现的星阶，管理体力和生命，拿到每关终点旗子。</p>
+          <div class="home-actions">
+            <button id="startButton" class="primary-button">开始游戏</button>
+            <button id="levelButton" class="secondary-button">关卡选择</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="characterView" class="view hidden">
+        <header class="section-header">
+          <div>
+            <p class="eyebrow">选择角色</p>
+            <h2>5 名冒险者</h2>
+          </div>
+          <button id="backHomeButton" class="icon-button" aria-label="返回首页">←</button>
+        </header>
+        <div id="characterGrid" class="character-grid"></div>
+      </section>
+
+      <section id="gameView" class="view hidden">
+        <header class="game-topbar">
+          <div>
+            <p class="eyebrow" id="levelName">第 1 关</p>
+            <h2 id="characterName">弹簧小芽</h2>
+          </div>
+          <div class="meters" aria-label="状态栏">
+            <label>
+              体力
+              <span class="meter"><span id="staminaBar"></span></span>
+              <b id="staminaText">10/10</b>
+            </label>
+            <label>
+              生命
+              <span class="meter health"><span id="healthBar"></span></span>
+              <b id="healthText">15/15</b>
+            </label>
+          </div>
+          <div class="topbar-actions">
+            <button id="openLevelsButton" class="secondary-button">关卡</button>
+            <button id="restartButton" class="secondary-button">重来</button>
+          </div>
+        </header>
+        <canvas id="gameCanvas" width="960" height="640" aria-label="游戏画面"></canvas>
+        <div class="controls-strip">
+          <span>↑ 跳</span>
+          <span>↓ 蹲</span>
+          <span>← 后退</span>
+          <span>→ 前进/连按加速</span>
+          <span>J 后空翻</span>
+          <span>Z 攻击</span>
+          <span>A 关卡</span>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="levelDialog" class="dialog">
+      <div class="dialog-head">
+        <h2>关卡选择</h2>
+        <button id="closeLevelsButton" class="icon-button" aria-label="关闭">×</button>
+      </div>
+      <div id="levelGrid" class="level-grid"></div>
+    </dialog>
+
+    <dialog id="artDialog" class="dialog art-dialog">
+      <div class="dialog-head">
+        <h2 id="artTitle">展示图</h2>
+        <button id="closeArtButton" class="icon-button" aria-label="关闭">×</button>
+      </div>
+      <div id="artPreview" class="art-preview"></div>
+      <p id="artCaption"></p>
+    </dialog>
+
+    <dialog id="messageDialog" class="dialog message-dialog">
+      <h2 id="messageTitle">通关</h2>
+      <p id="messageText"></p>
+      <div class="home-actions">
+        <button id="messagePrimary" class="primary-button">继续</button>
+        <button id="messageSecondary" class="secondary-button">关卡选择</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
