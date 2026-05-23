@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>星阶跃迁</title>
+    <script>
+      if (location.protocol === "file:") {
+        location.replace("http://localhost:8000/");
+      }
+    </script>
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
@@ -23,7 +28,9 @@
           <p>选择一名冒险者，穿过会闪现的星阶，管理体力和生命，拿到每关终点旗子。</p>
           <div class="home-actions">
             <button id="startButton" class="primary-button">开始游戏</button>
+            <button id="tutorialButton" class="primary-button">新手教程</button>
             <button id="levelButton" class="secondary-button">关卡选择</button>
+            <button id="helpButton" class="secondary-button">玩法说明</button>
           </div>
         </div>
       </section>
@@ -32,7 +39,7 @@
         <header class="section-header">
           <div>
             <p class="eyebrow">选择角色</p>
-            <h2>5 名冒险者</h2>
+            <h2>7 名冒险者</h2>
           </div>
           <button id="backHomeButton" class="icon-button" aria-label="返回首页">←</button>
         </header>
@@ -49,27 +56,47 @@
             <label>
               体力
               <span class="meter"><span id="staminaBar"></span></span>
-              <b id="staminaText">10/10</b>
+              <b id="staminaText">15/15</b>
             </label>
             <label>
               生命
               <span class="meter health"><span id="healthBar"></span></span>
               <b id="healthText">15/15</b>
             </label>
+            <label class="clone-damage-row">
+              分身
+              <span class="meter clone-damage"><span id="cloneDamageBar"></span></span>
+              <b id="cloneDamageText">缺 0</b>
+            </label>
           </div>
           <div class="topbar-actions">
+            <button id="switchCharacterButton" class="secondary-button">角色</button>
+            <button id="summonCloneButton" class="secondary-button">分身</button>
+            <button id="shareCloneHealthButton" class="secondary-button">分血</button>
+            <button id="absorbClonesButton" class="secondary-button">回收分身补血</button>
+            <button id="playerOnlyPauseButton" class="secondary-button">只动我</button>
             <button id="openLevelsButton" class="secondary-button">关卡</button>
             <button id="restartButton" class="secondary-button">重来</button>
           </div>
         </header>
         <canvas id="gameCanvas" width="960" height="640" aria-label="游戏画面"></canvas>
         <div class="controls-strip">
-          <span>↑ 跳</span>
+          <span>↑ 连跳</span>
           <span>↓ 蹲</span>
           <span>← 后退</span>
           <span>→ 前进/连按加速</span>
+          <span>触控板滑动控制方向，轻点跳跃</span>
+          <span>中英键切换纯键盘模式</span>
+          <span>Delete 单按开关触控，双按近身模式</span>
+          <span>轻点一格内怪物攻击</span>
+          <span>Enter + ←/→ 斜跳三格</span>
+          <span>重锤山岚：Enter 上跳重击</span>
+          <span>打大炮后 Enter 附身/发炮，Enter×2 取消</span>
+          <span>L 切换分身消耗，K 或“分身”按钮召唤</span>
+          <span>?、/ 或“分血”按钮给受伤分身补生命</span>
           <span>J 后空翻</span>
-          <span>Z 攻击</span>
+          <span>Option 攻击/触发传送门</span>
+          <span>Option ×2 大招</span>
           <span>A 关卡</span>
         </div>
       </section>
@@ -81,6 +108,64 @@
         <button id="closeLevelsButton" class="icon-button" aria-label="关闭">×</button>
       </div>
       <div id="levelGrid" class="level-grid"></div>
+    </dialog>
+
+    <dialog id="helpDialog" class="dialog help-dialog">
+      <div class="dialog-head">
+        <h2>玩法说明</h2>
+        <button id="closeHelpButton" class="icon-button" aria-label="关闭">×</button>
+      </div>
+      <div class="help-content">
+        <section>
+          <h3>目标</h3>
+          <p>选择角色进入关卡，穿过平台、机关和敌人，拿到终点旗子。第 16 关需要击败最终 BOSS 后回到起点旗子。</p>
+        </section>
+        <section>
+          <h3>移动与跳跃</h3>
+          <ul>
+            <li>方向键左右移动，↑ 可以连续跳，只要还有体力就能继续连跳。</li>
+            <li>↓ 蹲下，可以躲过大炮炮弹。</li>
+            <li>Enter + ←/→ 斜跳三格，消耗 4 点体力。</li>
+            <li>J 后空翻，→ 连按可以短暂加速。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>触控板</h3>
+          <ul>
+            <li>滑动控制方向，轻点空白处跳跃，轻点附近怪物、箱子或传送门可以攻击/触发。</li>
+            <li>中英键切换纯键盘模式。</li>
+            <li>Delete 单按开关触控，双按进入近身模式；近身模式只在鼠标靠近角色时控制方向。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>角色与资源</h3>
+          <ul>
+            <li>体力用于跳跃、攻击和技能；体力为 0 时生命会持续下降。</li>
+            <li>每关最多可以切换 3 次角色，按钮上会显示剩余次数。</li>
+            <li>K 可以召唤分身，L 循环切换消耗方式：体力和生命一起、只用生命、只用体力。每种消耗都是 3 点，分身有 3 点生命，会自动跟随或围攻附近怪物，普通关最多 20 个，第 16 关不限数量，进入下一关后消失。按 ? 可以把本体生命分给受伤分身，满血分身不会被分到。</li>
+            <li>只要有分身，本体受到的伤害会平均分给所有分身，本体不会扣血。第 16 关例外：本体正常受伤，生命低于 5 时会自动回收分身补血。</li>
+            <li>回气铃兰会慢慢恢复体力，暖心莲华每秒恢复 1 点生命。</li>
+            <li>重锤山岚拥有 20 体力和 20 生命，Enter 上跳重击会消耗 15 体力和 10 生命。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>道具与机关</h3>
+          <ul>
+            <li>心形恢复满血，菱形提高本关体力上限到 20。</li>
+            <li>箱子不会伤人，攻击后可打碎，部分箱子会掉落菱形。</li>
+            <li>传送门需要攻击触发；电梯到顶和到底会短暂停留。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>敌人与大炮</h3>
+          <ul>
+            <li>怪物攻击后，角色会闪烁 2 秒，期间不会再次被怪物扣血。</li>
+            <li>第 5 到第 15 关会出现大炮。大炮发现 6 格内的玩家才会横向开火。</li>
+            <li>炮弹击中造成 2 点伤害，可以跳过或蹲下躲开。</li>
+            <li>攻击大炮后 2 秒内按 Enter 可以附身；附身后 Enter 发炮，Enter 连按两次取消附身。</li>
+          </ul>
+        </section>
+      </div>
     </dialog>
 
     <dialog id="artDialog" class="dialog art-dialog">
@@ -101,6 +186,6 @@
       </div>
     </dialog>
 
-    <script type="module" src="./src/app.js"></script>
+    <script type="module" src="./src/app.js?v=20260523-29"></script>
   </body>
 </html>

@@ -240,7 +240,7 @@ button {
 
 .character-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 16px;
   margin-top: 22px;
 }
@@ -340,6 +340,10 @@ button {
   background: var(--red);
 }
 
+.meter.clone-damage span {
+  background: #9775fa;
+}
+
 #gameCanvas {
   display: block;
   width: 100%;
@@ -407,6 +411,45 @@ button {
 
 .art-dialog {
   width: min(700px, calc(100vw - 32px));
+}
+
+.help-dialog {
+  width: min(820px, calc(100vw - 32px));
+}
+
+.help-content {
+  display: grid;
+  gap: 14px;
+  max-height: min(68vh, 680px);
+  margin-top: 18px;
+  overflow: auto;
+  padding-right: 8px;
+}
+
+.help-content section {
+  border-top: 2px solid var(--line);
+  padding-top: 12px;
+}
+
+.help-content section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.help-content h3 {
+  margin: 0 0 8px;
+  color: #0b7285;
+}
+
+.help-content p,
+.help-content ul {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.help-content ul {
+  padding-left: 22px;
 }
 
 .art-preview {
